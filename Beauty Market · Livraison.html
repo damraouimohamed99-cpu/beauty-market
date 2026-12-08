@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beauty Market · Livraison</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f3f5f8;--card:#fff;--tx:#14171c;--mut:#667085;--bd:#dfe3e8;--navy:#14243f;--teal:#00909a;--ok:#12a150;--err:#d92d20;--warn:#d98a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1215;--card:#181c21;--tx:#eef1f4;--mut:#98a2b3;--bd:#2a3038;--navy:#1d3357;--teal:#14a8b3;--ok:#32d583;--err:#f97066;--warn:#fdb022}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1215;--card:#181c21;--tx:#eef1f4;--mut:#98a2b3;--bd:#2a3038;--navy:#1d3357;--teal:#14a8b3;--ok:#32d583;--err:#f97066;--warn:#fdb022}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:17px;margin:0 0 10px;background:var(--navy);color:#fff;padding:12px 14px;border-radius:12px;letter-spacing:.3px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 14px;background:var(--teal);color:#fff;flex:1;cursor:pointer}
+button.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button.red{background:var(--err)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.row{display:flex;gap:8px;margin-top:8px}
+.msg{color:var(--err);font-size:14px;margin-top:8px;min-height:18px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.k{background:var(--navy);color:#fff;border-radius:12px;padding:12px;text-align:center}
+.k:nth-child(2n){background:var(--teal)}
+.k small{display:block;font-size:11px;opacity:.85;text-transform:uppercase}
+.k b{font-size:21px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th{background:var(--navy);color:#fff;padding:9px 8px;font-size:12px;text-align:right}
+td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:right}
+th:first-child,td:first-child{text-align:left;font-weight:700;position:sticky;left:0;background:var(--card)}
+th:first-child{background:var(--navy)}
+tr.tot td{background:var(--navy);color:#fff;font-weight:700}
+.li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.li:last-child{border:0}
+.li .c{flex:1}
+.li small{display:block;color:var(--mut)}
+.li button{flex:none;padding:6px 10px;background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.empty{color:var(--mut);text-align:center;padding:14px}
+.sum{font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>BEAUTY MARKET | LIVRAISON</h1>
+<div class="tabs"><button id="t1">✍️ Saisie</button><button id="t2" class="sec">📊 Tableau</button></div>
+
+<section id="v1">
+  <div class="card">
+    <div class="g2">
+      <div><label>Date</label><input type="date" id="d"></div>
+      <div><label>Livreur</label><select id="lv"></select></div>
+    </div>
+    <div class="g4">
+      <div><label>Commandes</label><input id="c" type="number" inputmode="numeric" min="0"></div>
+      <div><label>Livrées</label><input id="v" type="number" inputmode="numeric" min="0"></div>
+      <div><label>Retour</label><input id="r" type="number" inputmode="numeric" min="0"></div>
+      <div><label>Encaissé (DH)</label><input id="a" type="number" inputmode="decimal" min="0" step="any"></div>
+    </div>
+    <div class="row"><button id="add">+ Ajouter la tournée</button><button id="cancel" class="sec" style="display:none">Annuler</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="card">
+    <div id="day"></div>
+    <div class="sum" id="dayt"></div>
+  </div>
+  <div class="card">
+    <label>Nouveau livreur</label>
+    <div class="row" style="margin-top:0"><input id="nl" placeholder="Nom du livreur" autocomplete="off"><button id="nla" style="flex:none">Ajouter</button></div>
+  </div>
+</section>
+
+<section id="v2" style="display:none">
+  <div class="card">
+    <div class="g2">
+      <div><label>Du</label><input type="date" id="f"></div>
+      <div><label>Au</label><input type="date" id="t"></div>
+    </div>
+    <div class="row"><button class="sec" id="q1">Aujourd’hui</button><button class="sec" id="q2">Ce mois</button><button class="sec" id="q3">Tout</button></div>
+  </div>
+  <div class="kpis">
+    <div class="k"><small>Total encaissé</small><b id="k1">0</b></div>
+    <div class="k"><small>Commandes livrées</small><b id="k2">0</b></div>
+    <div class="k"><small>Non livrées</small><b id="k3">0</b></div>
+    <div class="k"><small>Taux de livraison</small><b id="k4">0%</b></div>
+  </div>
+  <div class="card tw"><table id="tb"></table></div>
+  <button id="cp" class="sec" style="width:100%">📋 Copier le tableau (pour Excel)</button>
+  <div class="msg" id="cmsg" style="color:var(--ok);text-align:center"></div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const K='bm_livraison_v1';
+let S={livreurs:['Zemrani','Semlali','Soulayman','Adam','Ayoub','Omar','Adnane','Med'],rows:[]};
+try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.rows&&x.livreurs)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const money=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH';
+const int=n=>n.toLocaleString('fr-FR');
+let editId=null,pend=null,pt;
+
+function tab(n){$('v1').style.display=n===1?'':'none';$('v2').style.display=n===2?'':'none';$('t1').className=n===1?'':'sec';$('t2').className=n===2?'':'sec';if(n===2)renderTab()}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+
+function fillLv(){const s=$('lv'),cur=s.value;s.innerHTML='';S.livreurs.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});if(cur&&S.livreurs.includes(cur))s.value=cur}
+function msg(t){$('msg').textContent=t}
+function clearForm(){['c','v','r','a'].forEach(i=>$(i).value='');editId=null;$('add').textContent='+ Ajouter la tournée';$('cancel').style.display='none';msg('')}
+
+$('add').onclick=()=>{
+  const o={d:$('d').value,l:$('lv').value,c:+$('c').value||0,v:+$('v').value||0,r:+$('r').value||0,a:+$('a').value||0};
+  if(!o.d||!o.l||o.c<=0)return msg('Date, livreur et nombre de commandes obligatoires');
+  if(o.v+o.r>o.c)return msg('Livrées + retour dépasse le nombre de commandes');
+  if(editId){const x=S.rows.find(y=>y.id===editId);if(x)Object.assign(x,o)}else S.rows.push(Object.assign({id:Date.now()},o));
+  clearForm();save();renderDay();
+};
+$('cancel').onclick=clearForm;
+$('d').onchange=renderDay;
+$('nla').onclick=()=>{const v=$('nl').value.trim();if(!v||S.livreurs.includes(v))return;S.livreurs.push(v);$('nl').value='';save();fillLv();$('lv').value=v};
+
+function renderDay(){
+  const d=$('d').value,box=$('day');box.innerHTML='';
+  const r=S.rows.filter(x=>x.d===d);
+  if(!r.length){const e=document.createElement('div');e.className='empty';e.textContent='Aucune tournée saisie ce jour';box.appendChild(e);$('dayt').textContent='';return}
+  const cnt={};
+  const sorted=r.slice().sort((a,b)=>S.livreurs.indexOf(a.l)-S.livreurs.indexOf(b.l)||a.id-b.id);
+  sorted.forEach(x=>{
+    cnt[x.l]=(cnt[x.l]||0)+1;
+    const li=document.createElement('div');li.className='li';
+    const c=document.createElement('div');c.className='c';
+    c.textContent=x.l+' · Tournée '+cnt[x.l];
+    const sm=document.createElement('small');sm.textContent=x.c+' cmd · '+x.v+' livrées · '+x.r+' retour · '+money(x.a);c.appendChild(sm);
+    const e=document.createElement('button');e.textContent='✎';
+    e.onclick=()=>{editId=x.id;$('lv').value=x.l;$('c').value=x.c;$('v').value=x.v;$('r').value=x.r;$('a').value=x.a;$('add').textContent='Enregistrer';$('cancel').style.display='';window.scrollTo(0,0)};
+    const del=document.createElement('button');del.textContent=pend===x.id?'Confirmer ?':'✕';
+    del.onclick=()=>{if(pend===x.id){S.rows=S.rows.filter(y=>y.id!==x.id);pend=null;save();renderDay()}else{pend=x.id;clearTimeout(pt);pt=setTimeout(()=>{pend=null;renderDay()},3000);renderDay()}};
+    li.append(c,e,del);box.appendChild(li);
+  });
+  const t=r.reduce((a,x)=>({c:a.c+x.c,v:a.v+x.v,r:a.r+x.r,a:a.a+x.a}),{c:0,v:0,r:0,a:0});
+  $('dayt').textContent='Total du jour : '+t.c+' cmd · '+t.v+' livrées · '+t.r+' retour · '+money(t.a);
+}
+
+function agg(){
+  const f=$('f').value,t=$('t').value;
+  const m={};
+  S.rows.filter(x=>(!f||x.d>=f)&&(!t||x.d<=t)).forEach(x=>{
+    const o=m[x.l]||(m[x.l]={n:x.l,a:0,t:0,c:0,v:0,r:0,days:new Set()});
+    o.a+=x.a;o.t++;o.c+=x.c;o.v+=x.v;o.r+=x.r;o.days.add(x.d);
+  });
+  return S.livreurs.concat(Object.keys(m).filter(n=>!S.livreurs.includes(n))).filter(n=>m[n]).map(n=>m[n]);
+}
+const taux=(v,c)=>c?v/c*100:0;
+const tc=p=>p>=85?'color-mix(in srgb,var(--ok) 22%,transparent)':p>=78?'color-mix(in srgb,var(--warn) 22%,transparent)':'color-mix(in srgb,var(--err) 20%,transparent)';
+let lastTSV='';
+function renderTab(){
+  const L=agg(),tb=$('tb');tb.innerHTML='';
+  const H=['Livreur','Encaissé','Tournées','Cmd','Livrées','Retour','Non livrées','Taux','Jours','DH / jour'];
+  const hr=document.createElement('tr');H.forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th)});tb.appendChild(hr);
+  const T={a:0,t:0,c:0,v:0,r:0,j:0};const tsv=[H.join('\t')];
+  const line=(vals,cls,rate)=>{const tr=document.createElement('tr');if(cls)tr.className=cls;vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===7&&rate!==undefined&&!cls)td.style.background=tc(rate);tr.appendChild(td)});tb.appendChild(tr);tsv.push(vals.join('\t'))};
+  L.forEach(o=>{const j=o.days.size,p=taux(o.v,o.c);T.a+=o.a;T.t+=o.t;T.c+=o.c;T.v+=o.v;T.r+=o.r;T.j+=j;
+    line([o.n,money(o.a),o.t,o.c,o.v,o.r,o.c-o.v,p.toFixed(1).replace('.',',')+'%',j,money(j?o.a/j:0)],'',p)});
+  if(!L.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=10;td.className='empty';td.style.textAlign='center';td.textContent='Aucune donnée pour cette période';tr.appendChild(td);tb.appendChild(tr)}
+  else line(['TOTAL ÉQUIPE',money(T.a),T.t,T.c,T.v,T.r,T.c-T.v,taux(T.v,T.c).toFixed(1).replace('.',',')+'%',T.j,money(T.j?T.a/T.j:0)],'tot');
+  $('k1').textContent=money(T.a);$('k2').textContent=int(T.v);$('k3').textContent=int(T.c-T.v);$('k4').textContent=taux(T.v,T.c).toFixed(1).replace('.',',')+'%';
+  lastTSV=tsv.join('\n');
+}
+function range(k){
+  const n=new Date();
+  if(k==='today'){$('f').value=$('t').value=ymd(n)}
+  else if(k==='month'){$('f').value=ymd(new Date(n.getFullYear(),n.getMonth(),1));$('t').value=ymd(new Date(n.getFullYear(),n.getMonth()+1,0))}
+  else{$('f').value='';$('t').value=''}
+  renderTab();
+}
+$('q1').onclick=()=>range('today');$('q2').onclick=()=>range('month');$('q3').onclick=()=>range('all');
+$('f').onchange=renderTab;$('t').onchange=renderTab;
+$('cp').onclick=async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(lastTSV);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=lastTSV;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(x){}}
+  $('cmsg').style.color=ok?'var(--ok)':'var(--err)';$('cmsg').textContent=ok?'Tableau copié ✔':'Copie impossible';setTimeout(()=>$('cmsg').textContent='',2500);
+};
+
+$('d').value=ymd(new Date());
+fillLv();renderDay();range('month');
+</script>
+</body>
+</html>
